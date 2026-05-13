@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Space+Grotesk:wght@300..700&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 228 25% 3%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 228 25% 3%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 228 25% 3%;
+
+    --primary: 211 46% 43%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 42 91% 63%;
+    --secondary-foreground: 228 25% 3%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 14% 46%;
+
+    --accent: 171 78% 77%;
+    --accent-foreground: 228 25% 3%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --highlight: 307 90% 68%;
+    --highlight-foreground: 0 0% 100%;
+
+    --border: 214 20% 92%;
+    --input: 214 20% 92%;
+    --ring: 211 46% 43%;
+
+    --radius: 0.625rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 228 25% 3%;
+    --sidebar-primary: 211 46% 43%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 20% 96%;
+    --sidebar-accent-foreground: 228 25% 3%;
+    --sidebar-border: 214 20% 92%;
+    --sidebar-ring: 211 46% 43%;
+
+    --success: 152 60% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 42 91% 63%;
+    --warning-foreground: 228 25% 3%;
+    --info: 171 78% 77%;
+    --info-foreground: 228 25% 3%;
+
+    /* WCAG AA-safe variants — guarantee >=4.5:1 on white background.
+       Use these for status TEXT on light surfaces (the default tokens are
+       tuned for filled badges/backgrounds and fail AA when used as text). */
+    --success-aa: 152 55% 31%;
+    --warning-aa: 36 80% 33%;
+    --destructive-aa: 0 72% 48%;
+
+    /* AA-safe border: 3:1 non-text contrast on white surfaces. */
+    --border-strong: 214 20% 59%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    overflow-wrap: break-word;
+  }
+
+  h1 { @apply text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight; line-height: 1.05; }
+  h2 { @apply text-3xl md:text-4xl font-bold tracking-tight; line-height: 1.1; }
+  h3 { @apply text-2xl md:text-3xl font-semibold; line-height: 1.15; }
+
+  p { text-wrap: pretty; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-sm border border-border rounded-xl shadow-sm;
+  }
+
+  .stat-card {
+    @apply bg-white rounded-xl border border-border p-6 shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+
+  .nav-active {
+    @apply bg-primary text-primary-foreground;
+  }
+}
+
+/* Scroll animations */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  filter: blur(4px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.scroll-reveal-left {
+  opacity: 0;
+  transform: translateX(-24px);
+  filter: blur(4px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+  filter: blur(0);
+}
+
+.scroll-reveal-right {
+  opacity: 0;
+  transform: translateX(24px);
+  filter: blur(4px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+  filter: blur(0);
+}
+
+/* Sequential image strip animation */
+@keyframes image-strip-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.image-strip-animate {
+  animation: image-strip-scroll 30s linear infinite;
+}
+
+/* Pulse ring for active calls */
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+.pulse-ring::before {
+  content: '';
+  @apply absolute inset-0 rounded-full;
+  background: hsl(var(--success));
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+/* Status indicator */
+.status-dot {
+  @apply w-2.5 h-2.5 rounded-full;
+}
+.status-available { @apply bg-emerald-500; }
+.status-busy { @apply bg-red-500; }
+.status-away { @apply bg-amber-500; }
+.status-offline { @apply bg-gray-400; }

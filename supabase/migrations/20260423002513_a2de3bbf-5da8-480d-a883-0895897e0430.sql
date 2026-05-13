@@ -1,0 +1,1 @@
+ALTER TABLE public.agent_status ADD COLUMN IF NOT EXISTS agent_phone text;

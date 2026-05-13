@@ -1,0 +1,1 @@
+UPDATE public.ai_inbound_configs SET ollama_model = 'gpt-oss:20b', updated_at = now() WHERE id = 'f7858a52-1531-47b3-a900-8e0828b6ef55';
